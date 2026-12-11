@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "body_plan": "winged",
+  "notes": "Phases are fractions of the cycle. Fly: t = 0 is mid-downstroke (wings level, moving down), 0.25 lowest, 0.75 highest. Wings are spread in the rest pose, so ground motions fold them with constant offsets (yaw sweeps a wing back on both sides, roll + lowers it). Motion channels as in biped.json; IK foot controls (ik_leg.L) can be moved too, e.g. to tuck the feet in flight. 'travel' moves the root forward without a foot cycle.",
+
+  "gaits": {
+    "fly": {
+      "label": "Fly",
+      "frames": 12, "stride": 10.0, "travel": true,
+      "legs": {},
+      "motion": [
+        {"bones": ["root"], "channel": "up", "offset": 1.5},
+        {"bones": ["torso"], "channel": "up", "amp": 0.1, "phase": 0.05},
+        {"bones": ["torso"], "channel": "pitch", "offset": 20, "amp": 3, "phase": 0.6},
+        {"bones": ["neck_01"], "channel": "pitch", "offset": -12},
+        {"bones": ["head"], "channel": "pitch", "offset": -8, "amp": -3, "phase": 0.6},
+        {"bones": ["tail_*"], "channel": "pitch", "offset": 8, "amp": 4, "phase": 0.4, "delay": 0.05},
+
+        {"bones": ["wing_upper.L"], "channel": "roll", "amp": 45, "phase": 0.25, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "roll", "amp": 12, "phase": 0.32, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "roll", "amp": 18, "phase": 0.4, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "yaw", "offset": 10, "amp": 10, "phase": 0.5, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "yaw", "offset": 18, "amp": 18, "phase": 0.55, "mirror": 0},
+
+        {"bones": ["ik_leg.L"], "channel": "up", "offset": 0.6, "mirror": 0},
+        {"bones": ["ik_leg.L"], "channel": "forward", "offset": -0.5, "mirror": 0},
+        {"bones": ["ik_leg.L"], "channel": "pitch", "offset": 110, "mirror": 0}
+      ]
+    },
+
+    "hop": {
+      "label": "Hop",
+      "frames": 14, "duty": 0.55, "stride": 1.0, "step_height": 1.0, "stance_shift": 0.0,
+      "legs": {"leg.L": 0.0, "leg.R": 0.0},
+      "foot_pitch": {"contact": 0, "liftoff": -30, "swing": -20},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.12, "phase": 0.27},
+        {"bones": ["torso"], "channel": "pitch", "amp": 6, "phase": 0.27},
+        {"bones": ["head"], "channel": "pitch", "amp": -6, "phase": 0.27},
+        {"bones": ["tail_*"], "channel": "pitch", "amp": -8, "phase": 0.32, "delay": 0.04},
+
+        {"bones": ["wing_upper.L"], "channel": "yaw", "offset": 70, "mirror": 0},
+        {"bones": ["wing_upper.L"], "channel": "roll", "offset": 20, "amp": -6, "phase": 0.75, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "yaw", "offset": -150, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "yaw", "offset": 150, "mirror": 0}
+      ]
+    },
+
+    "walk": {
+      "label": "Walk",
+      "frames": 20, "duty": 0.6, "stride": 1.0, "step_height": 1.0, "stance_shift": 0.05,
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 0, "liftoff": -30, "swing": -40},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.03, "freq": 2, "phase": 0.0},
+        {"bones": ["torso"], "channel": "left", "amp": 0.04, "phase": 0.3},
+        {"bones": ["hips"], "channel": "roll", "amp": 4, "phase": 0.3},
+        {"bones": ["tail_*"], "channel": "yaw", "amp": 5, "phase": 0.3, "delay": 0.04},
+
+        {"bones": ["neck_01"], "channel": "pitch", "shape": "ramp", "amp": 14, "freq": 2, "width": 0.3, "phase": 0.0},
+        {"bones": ["neck_02"], "channel": "pitch", "shape": "ramp", "amp": -8, "freq": 2, "width": 0.3, "phase": 0.0},
+        {"bones": ["head"], "channel": "pitch", "shape": "ramp", "amp": -6, "freq": 2, "width": 0.3, "phase": 0.0},
+
+        {"bones": ["wing_upper.L"], "channel": "yaw", "offset": 70, "mirror": 0},
+        {"bones": ["wing_upper.L"], "channel": "roll", "offset": 20, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "yaw", "offset": -150, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "yaw", "offset": 150, "mirror": 0}
+      ]
+    },
+
+    "hover": {
+      "label": "Hover",
+      "frames": 8,
+      "legs": {},
+      "motion": [
+        {"bones": ["root"], "channel": "up", "offset": 1.5},
+        {"bones": ["torso"], "channel": "up", "amp": 0.06, "phase": 0.1},
+        {"bones": ["torso"], "channel": "pitch", "offset": -40},
+        {"bones": ["neck_01"], "channel": "pitch", "offset": 20},
+        {"bones": ["head"], "channel": "pitch", "offset": 15},
+        {"bones": ["tail_*"], "channel": "pitch", "offset": -12, "amp": 3, "phase": 0.4},
+
+        {"bones": ["wing_upper.L"], "channel": "roll", "amp": 40, "phase": 0.25, "mirror": 0},
+        {"bones": ["wing_upper.L"], "channel": "yaw", "amp": 25, "phase": 0.0, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "roll", "amp": 12, "phase": 0.3, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "roll", "amp": 20, "phase": 0.38, "mirror": 0},
+
+        {"bones": ["ik_leg.L"], "channel": "up", "offset": 0.25, "mirror": 0},
+        {"bones": ["ik_leg.L"], "channel": "pitch", "offset": 35, "mirror": 0}
+      ]
+    },
+
+    "idle": {
+      "label": "Idle",
+      "frames": 96,
+      "legs": {},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": 0.02, "freq": 4, "phase": 0.0},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": 35, "width": 0.12, "phase": 0.2},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": -30, "width": 0.1, "phase": 0.6},
+        {"bones": ["head"], "channel": "pitch", "shape": "pulse", "amp": 15, "width": 0.06, "phase": 0.85},
+        {"bones": ["neck_02"], "channel": "yaw", "amp": 5, "phase": 0.3},
+        {"bones": ["tail_*"], "channel": "pitch", "shape": "pulse", "amp": -15, "width": 0.04, "phase": 0.45},
+
+        {"bones": ["wing_upper.L"], "channel": "yaw", "offset": 70, "mirror": 0},
+        {"bones": ["wing_upper.L"], "channel": "roll", "offset": 20, "mirror": 0},
+        {"bones": ["wing_lower.L"], "channel": "yaw", "offset": -150, "mirror": 0},
+        {"bones": ["wing_hand.L"], "channel": "yaw", "offset": 150, "mirror": 0}
+      ]
+    }
+  },
+
+  "presets": {
+    "fly_glide": {
+      "label": "Glide", "base": "fly",
+      "pace": 3.0, "bounce": 0.3,
+      "motion_scale": {"wing_upper.*": 0.08, "wing_lower.*": 0.1, "wing_hand.*": 0.1, "tail_*": 0.5},
+      "motion": [
+        {"bones": ["wing_upper.L"], "channel": "roll", "offset": -6, "mirror": 0},
+        {"bones": ["torso"], "channel": "roll", "amp": 6, "phase": 0.0},
+        {"bones": ["head"], "channel": "roll", "amp": -5, "phase": 0.0}
+      ]
+    },
+    "fly_flutter": {
+      "label": "Flutter", "base": "fly",
+      "pace": 0.7, "bounce": 1.4,
+      "motion_scale": {"wing_upper.*": 0.7},
+      "motion": [
+        {"bones": ["torso"], "channel": "pitch", "offset": -25}
+      ]
+    },
+    "hop_bouncy": {
+      "label": "Bouncy", "base": "hop",
+      "pace": 0.85, "step_height": 1.6, "bounce": 1.6, "weight": 0.2
+    },
+    "idle_alert": {
+      "label": "Alert", "base": "idle",
+      "pace": 0.6,
+      "motion_scale": {"head": 0.0},
+      "motion": [
+        {"bones": ["neck_01"], "channel": "pitch", "offset": -10},
+        {"bones": ["head"], "channel": "pitch", "offset": 8},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": 40, "width": 0.06, "phase": 0.15},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": -40, "width": 0.06, "phase": 0.45},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": 25, "width": 0.06, "phase": 0.75}
+      ]
+    },
+    "idle_roost": {
+      "label": "Roost", "base": "idle",
+      "pace": 1.5, "bounce": 1.4,
+      "motion_scale": {"head": 0.2, "neck_02": 0.2, "tail_*": 0.0},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "offset": -0.15},
+        {"bones": ["neck_01"], "channel": "pitch", "offset": 25},
+        {"bones": ["head"], "channel": "pitch", "offset": -12},
+        {"bones": ["tail_*"], "channel": "pitch", "offset": -4}
+      ]
+    }
+  }
+}

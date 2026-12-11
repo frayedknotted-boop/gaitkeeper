@@ -1,0 +1,240 @@
+{
+  "schema": 1,
+  "body_plan": "biped",
+  "notes": "Phases are fractions of the cycle; 0 = leg.L touches down. Foot pitch in degrees, + = toes up. Motion channels: up/left/forward move a bone by amp x hip height; pitch (+ = nose down / tail up: tips a forward-pointing bone down and a backward-pointing bone, like a tail, up), yaw (+ = turn left), roll (+ = lean left) rotate it in degrees about the character's axes. value = offset + amp * cos(2*pi*freq*(t - phase - i*delay)). 'mirror': p adds the .R twin with phase + p (left/yaw/roll negated).",
+
+  "gaits": {
+    "walk": {
+      "label": "Walk",
+      "frames": 32, "duty": 0.6, "stride": 1.0, "step_height": 1.0, "stance_shift": 0.1,
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 15, "liftoff": -35, "swing": 5},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.02, "freq": 2, "phase": 0.0},
+        {"bones": ["torso"], "channel": "left", "amp": 0.02, "phase": 0.3},
+        {"bones": ["hips"], "channel": "yaw", "amp": -5, "phase": 0.0},
+        {"bones": ["hips"], "channel": "roll", "amp": -4, "phase": 0.3},
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 2},
+        {"bones": ["spine_02", "spine_03"], "channel": "yaw", "amp": 3, "phase": 0.0, "delay": 0.02},
+        {"bones": ["neck", "head"], "channel": "yaw", "amp": -2.5, "phase": 0.02},
+        {"bones": ["head"], "channel": "pitch", "amp": 1.5, "freq": 2, "phase": 0.05},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -16, "phase": 0.5, "mirror": 0.5},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 12, "mirror": 0.5},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -12, "amp": -8, "phase": 0.55, "mirror": 0.5},
+        {"bones": ["hand.L"], "channel": "pitch", "amp": -5, "phase": 0.6, "mirror": 0.5}
+      ]
+    },
+
+    "run": {
+      "label": "Run",
+      "frames": 20, "duty": 0.35, "stride": 1.7, "step_height": 2.2, "stance_shift": 0.2,
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 5, "liftoff": -40, "swing": 15},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.03, "freq": 2, "phase": 0.175},
+        {"bones": ["torso"], "channel": "left", "amp": 0.01, "phase": 0.175},
+        {"bones": ["hips"], "channel": "yaw", "amp": -7, "phase": 0.0},
+        {"bones": ["hips"], "channel": "roll", "amp": -3, "phase": 0.175},
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 8},
+        {"bones": ["spine_02", "spine_03"], "channel": "yaw", "amp": 4, "phase": 0.0, "delay": 0.02},
+        {"bones": ["neck"], "channel": "pitch", "offset": -4},
+        {"bones": ["head"], "channel": "pitch", "offset": -5, "amp": 2, "freq": 2, "phase": 0.2},
+        {"bones": ["neck", "head"], "channel": "yaw", "amp": -3, "phase": 0.02},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -32, "phase": 0.5, "mirror": 0.5},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 10, "mirror": 0.5},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -70, "amp": -15, "phase": 0.55, "mirror": 0.5},
+        {"bones": ["hand.L"], "channel": "pitch", "offset": -10, "amp": -6, "phase": 0.6, "mirror": 0.5}
+      ]
+    },
+
+    "jog": {
+      "label": "Jog",
+      "frames": 24, "duty": 0.42, "stride": 1.35, "step_height": 1.6, "stance_shift": 0.15,
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 8, "liftoff": -35, "swing": 10},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.022, "freq": 2, "phase": 0.21},
+        {"bones": ["torso"], "channel": "left", "amp": 0.012, "phase": 0.21},
+        {"bones": ["hips"], "channel": "yaw", "amp": -6, "phase": 0.0},
+        {"bones": ["hips"], "channel": "roll", "amp": -3, "phase": 0.21},
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 5},
+        {"bones": ["spine_02", "spine_03"], "channel": "yaw", "amp": 3.5, "phase": 0.0, "delay": 0.02},
+        {"bones": ["neck"], "channel": "pitch", "offset": -2},
+        {"bones": ["head"], "channel": "pitch", "offset": -3, "amp": 1.5, "freq": 2, "phase": 0.25},
+        {"bones": ["neck", "head"], "channel": "yaw", "amp": -2.5, "phase": 0.02},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -24, "phase": 0.5, "mirror": 0.5},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 10, "mirror": 0.5},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -55, "amp": -10, "phase": 0.55, "mirror": 0.5},
+        {"bones": ["hand.L"], "channel": "pitch", "offset": -8, "amp": -5, "phase": 0.6, "mirror": 0.5}
+      ]
+    },
+
+    "walk_back": {
+      "label": "Walk Backwards",
+      "frames": 36, "duty": 0.62, "stride": 0.7, "step_height": 0.8, "stance_shift": 0.0,
+      "direction": "back",
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": -12, "liftoff": 18, "swing": 0},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.015, "freq": 2, "phase": 0.0},
+        {"bones": ["torso"], "channel": "left", "amp": 0.015, "phase": 0.3},
+        {"bones": ["hips"], "channel": "yaw", "amp": 4, "phase": 0.0},
+        {"bones": ["hips"], "channel": "roll", "amp": -3, "phase": 0.3},
+        {"bones": ["spine_02"], "channel": "pitch", "offset": -3},
+        {"bones": ["head"], "channel": "yaw", "amp": 2, "phase": 0.1},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -10, "phase": 0.5, "mirror": 0.5},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 12, "mirror": 0.5},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -15, "amp": -5, "phase": 0.55, "mirror": 0.5}
+      ]
+    },
+
+    "side_step_left": {
+      "label": "Side Step Left",
+      "frames": 36, "duty": 0.65, "stride": 0.22, "step_height": 0.6, "stance_shift": 0.0,
+      "direction": "left",
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 0, "liftoff": 0, "swing": 0},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.01, "freq": 2, "phase": 0.1},
+        {"bones": ["hips"], "channel": "roll", "amp": 3, "phase": 0.3},
+        {"bones": ["spine_02"], "channel": "roll", "amp": -2, "phase": 0.3},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 14, "amp": 3, "phase": 0.3, "mirror": 0}
+      ]
+    },
+
+    "side_step_right": {
+      "label": "Side Step Right",
+      "frames": 36, "duty": 0.65, "stride": 0.22, "step_height": 0.6, "stance_shift": 0.0,
+      "direction": "right",
+      "legs": {"leg.R": 0.0, "leg.L": 0.5},
+      "foot_pitch": {"contact": 0, "liftoff": 0, "swing": 0},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.01, "freq": 2, "phase": 0.1},
+        {"bones": ["hips"], "channel": "roll", "amp": -3, "phase": 0.3},
+        {"bones": ["spine_02"], "channel": "roll", "amp": 2, "phase": 0.3},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 14, "amp": -3, "phase": 0.3, "mirror": 0}
+      ]
+    },
+
+    "limp": {
+      "label": "Limp",
+      "frames": 38, "duty": 0.66, "stride": 0.8, "step_height": 0.9, "stance_shift": 0.1,
+      "legs": {"leg.L": 0.0, "leg.R": 0.5},
+      "foot_pitch": {"contact": 15, "liftoff": -35, "swing": 5},
+      "leg_overrides": {
+        "leg.R": {"duty": 0.5, "step_height": 0.5, "foot_pitch": {"contact": 3, "liftoff": -12, "swing": 0}}
+      },
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": -0.025, "phase": 0.75},
+        {"bones": ["torso"], "channel": "left", "offset": 0.01, "amp": 0.02, "phase": 0.3},
+        {"bones": ["hips"], "channel": "yaw", "amp": -5, "phase": 0.0},
+        {"bones": ["spine_02"], "channel": "roll", "amp": 5, "phase": 0.25},
+        {"bones": ["head"], "channel": "pitch", "amp": 3, "phase": 0.75},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -14, "phase": 0.5, "mirror": 0.5},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 12, "mirror": 0.5},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -12, "amp": -6, "phase": 0.55, "mirror": 0.5}
+      ]
+    },
+
+    "idle": {
+      "label": "Idle",
+      "frames": 120,
+      "legs": {},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "amp": 0.003, "freq": 2, "phase": 0.1},
+        {"bones": ["torso"], "channel": "left", "amp": 0.015, "phase": 0.25},
+        {"bones": ["hips"], "channel": "roll", "amp": -2, "phase": 0.25},
+        {"bones": ["spine_02"], "channel": "roll", "amp": 1.5, "phase": 0.27},
+        {"bones": ["spine_03"], "channel": "pitch", "amp": -1.2, "freq": 2, "phase": 0.1},
+        {"bones": ["shoulder.L"], "channel": "roll", "amp": -1, "freq": 2, "phase": 0.12, "mirror": 0},
+        {"bones": ["head"], "channel": "yaw", "amp": 6, "phase": 0.6},
+        {"bones": ["head"], "channel": "pitch", "amp": 2, "freq": 2, "phase": 0.15},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 15, "mirror": 0},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "amp": -2, "freq": 2, "phase": 0.15, "mirror": 0},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -10, "mirror": 0}
+      ]
+    }
+  },
+
+  "presets": {
+    "walk_sneak": {
+      "label": "Sneak", "base": "walk",
+      "pace": 1.4, "stride": 0.6, "step_height": 0.7, "bounce": 0.3, "duty": 0.72, "weight": 0.35,
+      "motion_scale": {"upper_arm.*": 0.3, "forearm.*": 0.5, "hips": 0.6, "torso": 0.5},
+      "motion": [
+        {"bones": ["torso"], "channel": "up", "offset": -0.1},
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 12},
+        {"bones": ["neck"], "channel": "pitch", "offset": -5},
+        {"bones": ["head"], "channel": "pitch", "offset": -8},
+        {"bones": ["upper_arm.L"], "channel": "pitch", "offset": -12, "mirror": 0},
+        {"bones": ["upper_arm.L"], "channel": "roll", "offset": 8, "mirror": 0},
+        {"bones": ["forearm.L"], "channel": "pitch", "offset": -35, "mirror": 0}
+      ]
+    },
+    "walk_tired": {
+      "label": "Tired", "base": "walk",
+      "pace": 1.25, "stride": 0.8, "step_height": 0.6, "bounce": 0.6, "weight": 0.85,
+      "motion_scale": {"upper_arm.*": 0.5, "head": 0.5},
+      "motion": [
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 10},
+        {"bones": ["spine_03"], "channel": "pitch", "offset": 6},
+        {"bones": ["neck"], "channel": "pitch", "offset": 10},
+        {"bones": ["head"], "channel": "pitch", "offset": 6, "amp": 2, "freq": 2, "phase": 0.05},
+        {"bones": ["shoulder.L"], "channel": "roll", "offset": 6, "mirror": 0}
+      ]
+    },
+    "walk_proud": {
+      "label": "Strut", "base": "walk",
+      "pace": 1.05, "step_height": 1.4, "bounce": 1.2, "weight": 0.45,
+      "motion_scale": {"hips": 1.6, "upper_arm.*": 1.3},
+      "motion": [
+        {"bones": ["spine_02"], "channel": "pitch", "offset": -4},
+        {"bones": ["spine_03"], "channel": "pitch", "offset": -5},
+        {"bones": ["head"], "channel": "pitch", "offset": -4},
+        {"bones": ["shoulder.L"], "channel": "roll", "offset": -3, "mirror": 0}
+      ]
+    },
+    "walk_happy": {
+      "label": "Bouncy", "base": "walk",
+      "pace": 0.85, "step_height": 1.3, "bounce": 2.0, "weight": 0.2,
+      "motion_scale": {"upper_arm.*": 1.3},
+      "motion": [
+        {"bones": ["head"], "channel": "pitch", "amp": 3, "freq": 2, "phase": 0.1},
+        {"bones": ["head"], "channel": "roll", "amp": 3, "phase": 0.0}
+      ]
+    },
+    "walk_old": {
+      "label": "Old", "base": "walk",
+      "pace": 1.4, "stride": 0.7, "step_height": 0.5, "bounce": 0.7, "weight": 0.9,
+      "motion_scale": {"torso": 1.8, "upper_arm.*": 0.4},
+      "motion": [
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 15},
+        {"bones": ["spine_03"], "channel": "pitch", "offset": 5},
+        {"bones": ["neck"], "channel": "pitch", "offset": -8},
+        {"bones": ["head"], "channel": "pitch", "offset": -8}
+      ]
+    },
+    "idle_alert": {
+      "label": "Alert", "base": "idle",
+      "pace": 0.6,
+      "motion_scale": {"torso": 0.5, "hips": 0.5, "head": 0.0},
+      "motion": [
+        {"bones": ["spine_03"], "channel": "pitch", "offset": -3},
+        {"bones": ["head"], "channel": "pitch", "offset": -3},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": 35, "width": 0.06, "phase": 0.15},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": -40, "width": 0.06, "phase": 0.5},
+        {"bones": ["head"], "channel": "yaw", "shape": "pulse", "amp": 15, "width": 0.05, "phase": 0.8}
+      ]
+    },
+    "idle_tired": {
+      "label": "Tired", "base": "idle",
+      "pace": 1.3, "bounce": 1.6,
+      "motion": [
+        {"bones": ["spine_02"], "channel": "pitch", "offset": 8},
+        {"bones": ["spine_03"], "channel": "pitch", "offset": 4},
+        {"bones": ["head"], "channel": "pitch", "offset": 12},
+        {"bones": ["shoulder.L"], "channel": "roll", "offset": 5, "mirror": 0}
+      ]
+    }
+  }
+}

@@ -1,0 +1,31 @@
+schema_version = "1.0.0"
+
+id = "gaitkeeper"
+version = "0.10.1"
+name = "dR Gaitkeeper"
+tagline = "Creature rigs with procedural walks, runs and actions"
+maintainer = "dailyRushes"
+type = "add-on"
+website = "https://github.com/frayedknotted-boop/gaitkeeper"
+
+tags = ["Animation", "Rigging"]
+
+blender_version_min = "4.2.0"
+
+license = ["SPDX:GPL-3.0-or-later"]
+
+# No [permissions] table on purpose: the add-on needs no network access,
+# no files outside its own folder, no clipboard and no camera/microphone.
+
+[build]
+paths_exclude_pattern = [
+  "__pycache__/",
+  "/.git/",
+  "/.gitignore",
+  "/.gitattributes",
+  "/tools/",
+  "/branding/",
+  "/dist/",
+  "/requirements-dev.txt",
+  "*.blend1",
+]

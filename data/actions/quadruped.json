@@ -1,0 +1,98 @@
+{
+  "schema": 1,
+  "body_plan": "quadruped",
+  "notes": "One-off actions for four-legged rigs (dog, cat, horse). Same format as biped.json. Bones a species lacks (e.g. ears) are skipped; tail_* means every tail control.",
+
+  "base_pose": {
+    "tail_01": {"pitch": 8}
+  },
+
+  "actions": {
+    "jump": {
+      "label": "Jump", "frames": 36,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.25, "pose": {"torso": {"up": -0.14, "pitch": -4}, "neck_01": {"pitch": 6}, "tail_*": {"pitch": -4}}},
+        {"t": 0.4,  "pose": {"torso": {"up": 0.0, "pitch": -15}, "neck_01": {"pitch": -10},
+                             "ik_leg_front.L": {"up": 0.15, "pitch": 40}, "root": {"forward": 0.0}}},
+        {"t": 0.55, "pose": {"torso": {"up": 0.22, "pitch": 0},
+                             "ik_leg_front.L": {"up": 0.3, "forward": 0.1, "pitch": 50},
+                             "ik_leg_back.L": {"up": 0.3, "pitch": 40}, "tail_*": {"pitch": 4},
+                             "root": {"forward": 0.4}}},
+        {"t": 0.7,  "pose": {"torso": {"up": 0.03, "pitch": 12}, "neck_01": {"pitch": 6},
+                             "ik_leg_front.L": {"up": 0.0, "forward": 0.0, "pitch": 0},
+                             "ik_leg_back.L": {"up": 0.15, "pitch": 30}, "root": {"forward": 0.8}}},
+        {"t": 0.82, "pose": {"torso": {"up": -0.08, "pitch": 2}, "ik_leg_back.L": {"up": 0.0, "pitch": 0}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "sit": {
+      "label": "Sit", "frames": 30,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.4, "pose": {"torso": {"up": -0.12, "pitch": -12}, "hips": {"pitch": -15},
+                            "ik_leg_back.L": {"pitch": -15}, "neck_01": {"pitch": -6}, "tail_01": {"pitch": 25}}},
+        {"t": 1.0, "pose": {"torso": {"up": -0.3, "pitch": -28}, "hips": {"pitch": -30},
+                            "ik_leg_back.L": {"pitch": -30}, "neck_01": {"pitch": -14}, "head": {"pitch": 10},
+                            "tail_01": {"pitch": 55}, "tail_02": {"pitch": 18}, "tail_03": {"pitch": 10},
+                            "tail_04": {"pitch": 6}, "tail_05": {"pitch": 6}}}
+      ]
+    },
+
+    "stand_up": {"label": "Stand Up", "reverse_of": "sit"},
+
+    "shake": {
+      "label": "Shake Off", "frames": 40,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.1,  "pose": {"torso": {"up": -0.04}, "head": {"roll": 25}, "neck_02": {"roll": 15}, "spine_03": {"roll": 8},
+                             "ear.L": {"pitch": -15}}},
+        {"t": 0.2,  "pose": {"head": {"roll": -30}, "neck_02": {"roll": -18}, "spine_03": {"roll": -10}, "spine_02": {"roll": 8},
+                             "ear.L": {"pitch": 15}}},
+        {"t": 0.3,  "pose": {"head": {"roll": 30}, "neck_02": {"roll": 18}, "spine_03": {"roll": 10}, "spine_02": {"roll": -10},
+                             "hips": {"roll": 6}, "tail_*": {"yaw": 12}, "ear.L": {"pitch": -15}}},
+        {"t": 0.4,  "pose": {"head": {"roll": -30}, "neck_02": {"roll": -18}, "spine_03": {"roll": -10}, "spine_02": {"roll": 10},
+                             "hips": {"roll": -6}, "tail_*": {"yaw": -12}, "ear.L": {"pitch": 15}}},
+        {"t": 0.5,  "pose": {"head": {"roll": 25}, "neck_02": {"roll": 15}, "spine_03": {"roll": 8}, "spine_02": {"roll": -10},
+                             "hips": {"roll": 6}, "tail_*": {"yaw": 12}, "ear.L": {"pitch": -15}}},
+        {"t": 0.6,  "pose": {"head": {"roll": -15}, "neck_02": {"roll": -8}, "spine_03": {"roll": -6}, "spine_02": {"roll": 8},
+                             "hips": {"roll": -6}, "tail_*": {"yaw": -12}, "ear.L": {"pitch": 10}}},
+        {"t": 0.7,  "pose": {"head": {"roll": 0}, "neck_02": {"roll": 0}, "spine_03": {"roll": 0}, "spine_02": {"roll": -5},
+                             "hips": {"roll": 5}, "tail_*": {"yaw": 14}, "ear.L": {"pitch": 0}}},
+        {"t": 0.8,  "pose": {"spine_02": {"roll": 0}, "hips": {"roll": -4}, "tail_*": {"yaw": -10}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "rear_up": {
+      "label": "Rear Up", "frames": 44,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.25, "pose": {"torso": {"up": -0.08, "pitch": 4}, "neck_01": {"pitch": 6}}},
+        {"t": 0.5,  "pose": {"torso": {"up": 0.1, "pitch": -40}, "neck_01": {"pitch": -12}, "head": {"pitch": 12},
+                             "ik_leg_front.L": {"up": 0.6, "forward": -0.05, "pitch": 60}, "tail_*": {"pitch": -8}}},
+        {"t": 0.72, "pose": {"torso": {"pitch": -42}, "ik_leg_front.L": {"up": 0.62, "pitch": 70}}},
+        {"t": 0.9,  "pose": {"torso": {"up": 0.0, "pitch": 6}, "neck_01": {"pitch": 4}, "head": {"pitch": 0},
+                             "ik_leg_front.L": {"up": 0.0, "forward": 0.0, "pitch": 0}, "tail_*": {"pitch": 0}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "turn_left": {
+      "label": "Turn Left", "type": "turn", "frames": 44, "angle": 90,
+      "steps": {"leg_front.L": [0.02, 0.25], "leg_back.R": [0.22, 0.45],
+                "leg_front.R": [0.45, 0.68], "leg_back.L": [0.65, 0.9]},
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.3, "pose": {"head": {"yaw": 18}, "neck_02": {"yaw": 10}, "neck_01": {"yaw": 6}, "spine_03": {"yaw": 4},
+                            "tail_*": {"yaw": -5}}},
+        {"t": 0.7, "pose": {"head": {"yaw": 6}, "neck_02": {"yaw": 3}, "neck_01": {"yaw": 2}, "spine_03": {"yaw": 1},
+                            "tail_*": {"yaw": -8}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "turn_right": {"label": "Turn Right", "mirror_of": "turn_left"}
+  }
+}

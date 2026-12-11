@@ -1,0 +1,2 @@
+# Editor autocomplete / type checking only. Not shipped, not needed at runtime.
+fake-bpy-module-latest

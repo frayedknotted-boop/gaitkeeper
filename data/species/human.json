@@ -1,0 +1,55 @@
+{
+  "schema": 1,
+  "id": "human",
+  "label": "Human",
+  "body_plan": "biped",
+  "notes": "About 1.75 m tall, A-pose, facing -Y, Z up, metres. roll_to is the direction the bone's local Z axis points: positive X rotation moves the bone tip towards it. '.L' bones are mirrored to '.R' automatically.",
+
+  "bones": [
+    {"name": "spine_01",    "head": [0, 0.02, 0.95],     "tail": [0, 0.01, 1.07],     "roll_to": [0, -1, 0], "parent": null},
+    {"name": "spine_02",    "head": [0, 0.01, 1.07],     "tail": [0, 0.0, 1.20],      "roll_to": [0, -1, 0], "parent": "spine_01", "connect": true},
+    {"name": "spine_03",    "head": [0, 0.0, 1.20],      "tail": [0, 0.01, 1.40],     "roll_to": [0, -1, 0], "parent": "spine_02", "connect": true},
+    {"name": "neck",        "head": [0, 0.01, 1.40],     "tail": [0, -0.005, 1.52],   "roll_to": [0, -1, 0], "parent": "spine_03", "connect": true},
+    {"name": "head",        "head": [0, -0.005, 1.52],   "tail": [0, -0.005, 1.75],   "roll_to": [0, -1, 0], "parent": "neck", "connect": true},
+
+    {"name": "shoulder.L",  "head": [0.02, -0.02, 1.38], "tail": [0.17, 0.02, 1.40],  "roll_to": [0, -1, 0], "parent": "spine_03"},
+    {"name": "upper_arm.L", "head": [0.17, 0.02, 1.40],  "tail": [0.31, 0.05, 1.15],  "roll_to": [0, -1, 0], "parent": "shoulder.L", "connect": true},
+    {"name": "forearm.L",   "head": [0.31, 0.05, 1.15],  "tail": [0.42, 0.01, 0.94],  "roll_to": [0, -1, 0], "parent": "upper_arm.L", "connect": true},
+    {"name": "hand.L",      "head": [0.42, 0.01, 0.94],  "tail": [0.46, 0.0, 0.86],   "roll_to": [0, -1, 0], "parent": "forearm.L", "connect": true},
+
+    {"name": "thigh.L",     "head": [0.10, 0.01, 0.95],  "tail": [0.11, -0.01, 0.52], "roll_to": [0, -1, 0], "parent": "spine_01"},
+    {"name": "shin.L",      "head": [0.11, -0.01, 0.52], "tail": [0.11, 0.03, 0.09],  "roll_to": [0, -1, 0], "parent": "thigh.L", "connect": true},
+    {"name": "foot.L",      "head": [0.11, 0.03, 0.09],  "tail": [0.11, -0.10, 0.02], "roll_to": [0, 0, 1],  "parent": "shin.L", "connect": true},
+    {"name": "toe.L",       "head": [0.11, -0.10, 0.02], "tail": [0.11, -0.16, 0.02], "roll_to": [0, 0, 1],  "parent": "foot.L", "connect": true}
+  ],
+
+  "controls": {
+    "root":  {"size": 0.5},
+    "torso": {"at": "spine_01", "size": 0.32},
+    "hips":  {"bone": "spine_01", "size": 0.2},
+    "fk": [
+      {"bone": "spine_02", "parent": "torso", "size": 0.17},
+      {"bone": "spine_03", "size": 0.18},
+      {"bone": "neck", "size": 0.07},
+      {"bone": "head", "size": 0.12, "at": 0.6},
+      {"bone": "shoulder.L", "size": 0.05},
+      {"bone": "upper_arm.L", "size": 0.06},
+      {"bone": "forearm.L", "size": 0.05},
+      {"bone": "hand.L", "size": 0.05}
+    ],
+    "limbs": [
+      {"name": "leg.L", "type": "plantigrade",
+       "bones": {"upper": "thigh.L", "lower": "shin.L", "foot": "foot.L", "toe": "toe.L"},
+       "bend": [0, -1, 0], "foot_width": 0.06}
+    ]
+  },
+
+  "anim": {"hip_height": 0.95, "stride": 1.1, "step_height": 0.1, "notes": "stride = metres travelled per walk cycle; gaits scale it"},
+
+  "proxy": {
+    "spine_01": [0.15, 0.11], "spine_02": [0.14, 0.10], "spine_03": [0.17, 0.11],
+    "neck": 0.055, "head": [0.085, 0.1],
+    "shoulder.L": 0.05, "upper_arm.L": 0.05, "forearm.L": 0.04, "hand.L": [0.015, 0.045],
+    "thigh.L": 0.075, "shin.L": 0.055, "foot.L": [0.045, 0.03], "toe.L": [0.04, 0.015]
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "body_plan": "winged",
+  "notes": "One-off actions for birds. The base pose folds the wings (the rest pose has them spread). Take Off ends in the same pose the Fly cycle starts from, so the two chain in the NLA; Land is Take Off reversed.",
+
+  "base_pose": {
+    "wing_upper.L": {"yaw": 70, "roll": 20},
+    "wing_lower.L": {"yaw": -150},
+    "wing_hand.L": {"yaw": 150}
+  },
+
+  "actions": {
+    "take_off": {
+      "label": "Take Off", "frames": 30,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.2,  "pose": {"torso": {"up": -0.25, "pitch": 12}, "neck_01": {"pitch": 8},
+                             "wing_upper.L": {"yaw": 40, "roll": 0}, "wing_lower.L": {"yaw": -80}, "wing_hand.L": {"yaw": 80}}},
+        {"t": 0.35, "pose": {"torso": {"up": 0.1, "pitch": 5}, "root": {"up": 0.4},
+                             "wing_upper.L": {"yaw": 0, "roll": -40}, "wing_lower.L": {"yaw": 0}, "wing_hand.L": {"yaw": 0}}},
+        {"t": 0.5,  "pose": {"torso": {"up": 0.0, "pitch": 15}, "root": {"up": 0.9},
+                             "wing_upper.L": {"roll": 40}, "ik_leg.L": {"up": 0.3, "forward": -0.2, "pitch": 50}}},
+        {"t": 0.65, "pose": {"root": {"up": 1.2},
+                             "wing_upper.L": {"roll": -30}, "wing_lower.L": {"yaw": 15}, "wing_hand.L": {"yaw": 25},
+                             "ik_leg.L": {"up": 0.6, "forward": -0.5, "pitch": 110}}},
+        {"t": 0.8,  "pose": {"root": {"up": 1.4}, "wing_upper.L": {"roll": 40}, "wing_lower.L": {"yaw": 5},
+                             "wing_hand.L": {"yaw": 8}}},
+        {"t": 1.0,  "pose": {"root": {"up": 1.5}, "torso": {"pitch": 20}, "neck_01": {"pitch": -12}, "head": {"pitch": -8},
+                             "wing_upper.L": {"roll": 0}, "wing_lower.L": {"yaw": 10}, "wing_hand.L": {"yaw": 18}}}
+      ]
+    },
+
+    "land": {"label": "Land", "reverse_of": "take_off"},
+
+    "turn_left": {
+      "label": "Turn Left", "type": "turn", "frames": 24, "angle": 90,
+      "steps": {"leg.L": [0.05, 0.4], "leg.R": [0.45, 0.85]},
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.25, "pose": {"head": {"yaw": 30}, "neck_02": {"yaw": 10}}},
+        {"t": 0.6,  "pose": {"head": {"yaw": 5}, "neck_02": {"yaw": 3}, "tail_*": {"yaw": -6}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "turn_right": {"label": "Turn Right", "mirror_of": "turn_left"}
+  }
+}

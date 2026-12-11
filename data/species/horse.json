@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "id": "horse",
+  "label": "Horse",
+  "body_plan": "quadruped",
+  "notes": "Riding horse, about 1.6 m at the withers, facing -Y, Z up, metres. Same quadruped rig as the dog: the front 'pastern' bone is the cannon, the 'foot' is pastern + hoof, and the IK foot control sits at the fetlock. Stiffer spine, bigger head-and-neck nod, transverse gallop.",
+
+  "bones": [
+    {"name": "spine_01",  "head": [0, 0.62, 1.50],  "tail": [0, 0.40, 1.55],  "roll_to": [0, 0, 1], "parent": null},
+    {"name": "spine_02",  "head": [0, 0.40, 1.55],  "tail": [0, 0.0, 1.52],   "roll_to": [0, 0, 1], "parent": "spine_01", "connect": true},
+    {"name": "spine_03",  "head": [0, 0.0, 1.52],   "tail": [0, -0.40, 1.58], "roll_to": [0, 0, 1], "parent": "spine_02", "connect": true},
+    {"name": "neck_01",   "head": [0, -0.40, 1.58], "tail": [0, -0.62, 1.82], "roll_to": [0, 0, 1], "parent": "spine_03", "connect": true},
+    {"name": "neck_02",   "head": [0, -0.62, 1.82], "tail": [0, -0.78, 2.02], "roll_to": [0, 0, 1], "parent": "neck_01", "connect": true},
+    {"name": "head",      "head": [0, -0.78, 2.02], "tail": [0, -0.98, 1.62], "roll_to": [0, -1, 0.5], "parent": "neck_02", "connect": true},
+    {"name": "ear.L",     "head": [0.06, -0.76, 2.06], "tail": [0.08, -0.74, 2.20], "roll_to": [0, -1, 0], "parent": "head"},
+
+    {"name": "tail_01",   "head": [0, 0.64, 1.50],  "tail": [0, 0.74, 1.42],  "roll_to": [0, 1, 1],   "parent": "spine_01"},
+    {"name": "tail_02",   "head": [0, 0.74, 1.42],  "tail": [0, 0.80, 1.25],  "roll_to": [0, 1, 0.3], "parent": "tail_01", "connect": true},
+    {"name": "tail_03",   "head": [0, 0.80, 1.25],  "tail": [0, 0.83, 1.05],  "roll_to": [0, 1, 0],   "parent": "tail_02", "connect": true},
+
+    {"name": "shoulder.L",          "head": [0.12, -0.25, 1.50], "tail": [0.17, -0.48, 1.15], "roll_to": [0, -1, 0],  "parent": "spine_03"},
+    {"name": "leg_front_upper.L",   "head": [0.17, -0.48, 1.15], "tail": [0.17, -0.30, 0.90], "roll_to": [0, -1, 0],  "parent": "shoulder.L", "connect": true},
+    {"name": "leg_front_lower.L",   "head": [0.17, -0.30, 0.90], "tail": [0.17, -0.38, 0.52], "roll_to": [0, -1, 0],  "parent": "leg_front_upper.L", "connect": true},
+    {"name": "leg_front_pastern.L", "head": [0.17, -0.38, 0.52], "tail": [0.17, -0.39, 0.22], "roll_to": [0, -1, 0],  "parent": "leg_front_lower.L", "connect": true},
+    {"name": "leg_front_foot.L",    "head": [0.17, -0.39, 0.22], "tail": [0.17, -0.50, 0.0],  "roll_to": [0, -1, 1],  "parent": "leg_front_pastern.L", "connect": true},
+
+    {"name": "leg_back_thigh.L",    "head": [0.15, 0.48, 1.30],  "tail": [0.18, 0.28, 0.95],  "roll_to": [0, -1, 0],  "parent": "spine_01"},
+    {"name": "leg_back_shin.L",     "head": [0.18, 0.28, 0.95],  "tail": [0.18, 0.52, 0.58],  "roll_to": [0, -1, 0],  "parent": "leg_back_thigh.L", "connect": true},
+    {"name": "leg_back_hock.L",     "head": [0.18, 0.52, 0.58],  "tail": [0.18, 0.50, 0.22],  "roll_to": [0, -1, 0],  "parent": "leg_back_shin.L", "connect": true},
+    {"name": "leg_back_foot.L",     "head": [0.18, 0.50, 0.22],  "tail": [0.18, 0.39, 0.0],   "roll_to": [0, -1, 1],  "parent": "leg_back_hock.L", "connect": true}
+  ],
+
+  "controls": {
+    "root":  {"size": 1.0},
+    "torso": {"at": "spine_03", "size": 0.45},
+    "hips":  {"bone": "spine_01", "size": 0.25},
+    "fk": [
+      {"bone": "spine_02", "parent": "torso", "size": 0.3},
+      {"bone": "spine_03", "size": 0.3},
+      {"bone": "neck_01", "size": 0.18},
+      {"bone": "neck_02", "size": 0.15},
+      {"bone": "head", "size": 0.15},
+      {"bone": "ear.L", "size": 0.05},
+      {"bone": "tail_01", "size": 0.08},
+      {"bone": "tail_02", "size": 0.06},
+      {"bone": "tail_03", "size": 0.05},
+      {"bone": "shoulder.L", "size": 0.1}
+    ],
+    "limbs": [
+      {"name": "leg_front.L", "type": "digitigrade",
+       "bones": {"upper": "leg_front_upper.L", "lower": "leg_front_lower.L",
+                 "mid": "leg_front_pastern.L", "foot": "leg_front_foot.L"},
+       "bend": [0, 1, 0], "foot_width": 0.08},
+      {"name": "leg_back.L", "type": "digitigrade",
+       "bones": {"upper": "leg_back_thigh.L", "lower": "leg_back_shin.L",
+                 "mid": "leg_back_hock.L", "foot": "leg_back_foot.L"},
+       "bend": [0, -1, 0], "foot_width": 0.08}
+    ]
+  },
+
+  "anim": {"hip_height": 1.45, "stride": 1.6, "step_height": 0.15,
+           "notes": "stride = metres travelled per walk cycle; gaits scale it"},
+
+  "gait_overrides": {
+    "walk":   {"frames": 30, "duty": 0.65, "foot_pitch": {"liftoff": -30, "swing": -60}},
+    "trot":   {"frames": 20, "stride": 1.6},
+    "gallop": {"frames": 14, "stride": 2.8,
+               "legs": {"leg_back.L": 0.0, "leg_back.R": 0.1, "leg_front.L": 0.45, "leg_front.R": 0.55}}
+  },
+  "motion_scale": {
+    "spine_02": 0.3,
+    "spine_03": 0.3,
+    "hips": 0.6,
+    "neck_01": 1.6,
+    "neck_02": 1.4,
+    "tail_*": 0.5,
+    "ear.L": 0.7,
+    "ear.R": 0.7
+  },
+
+  "proxy": {
+    "spine_01": [0.28, 0.32], "spine_02": [0.3, 0.35], "spine_03": [0.3, 0.36],
+    "neck_01": 0.17, "neck_02": 0.13, "head": [0.09, 0.12], "ear.L": [0.035, 0.01],
+    "tail_*": 0.05,
+    "shoulder.L": 0.12, "leg_front_upper.L": 0.09, "leg_front_lower.L": 0.06,
+    "leg_front_pastern.L": 0.04, "leg_front_foot.L": 0.05,
+    "leg_back_thigh.L": 0.14, "leg_back_shin.L": 0.08, "leg_back_hock.L": 0.045,
+    "leg_back_foot.L": 0.05
+  }
+}

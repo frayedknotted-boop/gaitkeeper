@@ -1,0 +1,74 @@
+{
+  "schema": 1,
+  "body_plan": "biped",
+  "notes": "One-off actions. Each key builds on the previous one (t = 0..1 over the action); reset returns to base_pose (the root keeps its travel). Channels as in the gait files: up/left/forward in hip heights, pitch (+ = nose down / tail up), yaw (+ turns left), roll (+ leans left) in degrees. .L entries also pose the .R side (lateral channels flipped) unless symmetric is false.",
+
+  "base_pose": {
+    "upper_arm.L": {"roll": 12},
+    "forearm.L": {"pitch": -10}
+  },
+
+  "actions": {
+    "jump": {
+      "label": "Jump", "frames": 40,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.25, "pose": {"torso": {"up": -0.16}, "spine_02": {"pitch": 15}, "head": {"pitch": -10},
+                             "upper_arm.L": {"pitch": 30}, "forearm.L": {"pitch": -20}}},
+        {"t": 0.4,  "pose": {"torso": {"up": 0.0}, "spine_02": {"pitch": -2}, "head": {"pitch": 0},
+                             "upper_arm.L": {"pitch": -90}, "forearm.L": {"pitch": -10}}},
+        {"t": 0.55, "pose": {"torso": {"up": 0.2}, "ik_leg.L": {"up": 0.25, "pitch": 10},
+                             "upper_arm.L": {"pitch": -110}}},
+        {"t": 0.7,  "pose": {"torso": {"up": -0.12}, "ik_leg.L": {"up": 0.0, "pitch": 0}, "spine_02": {"pitch": 12},
+                             "upper_arm.L": {"pitch": -25}}},
+        {"t": 0.82, "pose": {"torso": {"up": -0.14}, "upper_arm.L": {"pitch": -10}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "jump_forward": {
+      "label": "Jump Forward", "frames": 44,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.25, "pose": {"torso": {"up": -0.16}, "spine_02": {"pitch": 18}, "head": {"pitch": -12},
+                             "upper_arm.L": {"pitch": 35}, "forearm.L": {"pitch": -20}}},
+        {"t": 0.4,  "pose": {"torso": {"up": 0.0}, "spine_02": {"pitch": 8}, "head": {"pitch": -4},
+                             "upper_arm.L": {"pitch": -80}, "forearm.L": {"pitch": -10},
+                             "root": {"forward": 0.0}}},
+        {"t": 0.55, "pose": {"torso": {"up": 0.18}, "ik_leg.L": {"up": 0.25, "forward": 0.1, "pitch": 15},
+                             "upper_arm.L": {"pitch": -100}, "root": {"forward": 0.5}}},
+        {"t": 0.7,  "pose": {"torso": {"up": -0.12}, "ik_leg.L": {"up": 0.0, "forward": 0.0, "pitch": 0},
+                             "spine_02": {"pitch": 15}, "upper_arm.L": {"pitch": -30}, "root": {"forward": 1.0}}},
+        {"t": 0.82, "pose": {"torso": {"up": -0.14}, "upper_arm.L": {"pitch": -10}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "turn_left": {
+      "label": "Turn Left", "type": "turn", "frames": 36, "angle": 90,
+      "steps": {"leg.L": [0.05, 0.4], "leg.R": [0.45, 0.85]},
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.3, "pose": {"head": {"yaw": 20}, "neck": {"yaw": 10}, "spine_03": {"yaw": 5}}},
+        {"t": 0.7, "pose": {"head": {"yaw": 6}, "neck": {"yaw": 3}, "spine_03": {"yaw": 2}}},
+        {"t": 1.0, "reset": true}
+      ]
+    },
+
+    "turn_right": {"label": "Turn Right", "mirror_of": "turn_left"},
+
+    "wave": {
+      "label": "Wave", "frames": 60, "symmetric": false,
+      "keys": [
+        {"t": 0.0},
+        {"t": 0.2,  "pose": {"upper_arm.R": {"roll": 100}, "forearm.R": {"roll": 50}, "head": {"roll": 3}}},
+        {"t": 0.32, "pose": {"forearm.R": {"roll": 50, "yaw": -20}}},
+        {"t": 0.44, "pose": {"forearm.R": {"roll": 50, "yaw": 20}}},
+        {"t": 0.56, "pose": {"forearm.R": {"roll": 50, "yaw": -20}}},
+        {"t": 0.68, "pose": {"forearm.R": {"roll": 50, "yaw": 20}}},
+        {"t": 0.8,  "pose": {"forearm.R": {"roll": 50, "yaw": 0}}},
+        {"t": 1.0, "reset": true}
+      ]
+    }
+  }
+}

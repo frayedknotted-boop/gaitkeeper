@@ -1,0 +1,17 @@
+# Built extension zips (attach them to GitHub releases instead)
+dist/
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Blender backups
+*.blend1
+*.blend2
+
+# Editor / OS clutter
+.vscode/
+.idea/
+Thumbs.db
+desktop.ini
+.DS_Store
