@@ -20,7 +20,8 @@
     {"name": "thigh.L",     "head": [0.10, 0.01, 0.95],  "tail": [0.11, -0.01, 0.52], "roll_to": [0, -1, 0], "parent": "spine_01"},
     {"name": "shin.L",      "head": [0.11, -0.01, 0.52], "tail": [0.11, 0.03, 0.09],  "roll_to": [0, -1, 0], "parent": "thigh.L", "connect": true},
     {"name": "foot.L",      "head": [0.11, 0.03, 0.09],  "tail": [0.11, -0.10, 0.02], "roll_to": [0, 0, 1],  "parent": "shin.L", "connect": true},
-    {"name": "toe.L",       "head": [0.11, -0.10, 0.02], "tail": [0.11, -0.16, 0.02], "roll_to": [0, 0, 1],  "parent": "foot.L", "connect": true}
+    {"name": "toe.L",       "head": [0.11, -0.10, 0.02], "tail": [0.11, -0.16, 0.02], "roll_to": [0, 0, 1],  "parent": "foot.L", "connect": true},
+    {"name": "heel.L",      "head": [0.11, 0.03, 0.09],  "tail": [0.11, 0.07, 0.005], "roll_to": [0, 0, 1],  "parent": "foot.L"}
   ],
 
   "controls": {
@@ -39,7 +40,7 @@
     ],
     "limbs": [
       {"name": "leg.L", "type": "plantigrade",
-       "bones": {"upper": "thigh.L", "lower": "shin.L", "foot": "foot.L", "toe": "toe.L"},
+       "bones": {"upper": "thigh.L", "lower": "shin.L", "foot": "foot.L", "toe": "toe.L", "heel": "heel.L"},
        "bend": [0, -1, 0], "foot_width": 0.06}
     ]
   },
@@ -50,6 +51,6 @@
     "spine_01": [0.15, 0.11], "spine_02": [0.14, 0.10], "spine_03": [0.17, 0.11],
     "neck": 0.055, "head": [0.085, 0.1],
     "shoulder.L": 0.05, "upper_arm.L": 0.05, "forearm.L": 0.04, "hand.L": [0.015, 0.045],
-    "thigh.L": 0.075, "shin.L": 0.055, "foot.L": [0.045, 0.03], "toe.L": [0.04, 0.015]
+    "thigh.L": 0.075, "shin.L": 0.055, "foot.L": [0.045, 0.03], "toe.L": [0.04, 0.015], "heel.L": [0.03, 0.025]
   }
 }

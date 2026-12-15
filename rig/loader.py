@@ -254,9 +254,9 @@ def normalise(raw, source="<data>"):
         parts = entry.get("bones")
         need(isinstance(parts, dict), f"{where}: bones must be an object")
         required = ("upper", "lower", "foot") + (("mid",) if limb_type == "digitigrade" else ())
-        allowed = set(required) | {"toe"}
+        allowed = set(required) | {"toe", "heel"}
         need(set(parts) <= allowed and all(k in parts for k in required),
-             f"{where}: bones needs {', '.join(required)} (and optional toe)")
+             f"{where}: bones needs {', '.join(required)} (and optional toe, heel)")
         variants = [(limb_name, dict(parts), vec3(entry.get("bend"), where + " bend"))]
         if limb_name.endswith(".L"):
             variants.append((names.mirror(limb_name),
@@ -289,6 +289,8 @@ def normalise(raw, source="<data>"):
             drive(part_names["foot"], names.mch(part_names["foot"]), lwhere)
             if "toe" in part_names:
                 drive(part_names["toe"], part_names["toe"], lwhere)
+            if "heel" in part_names:
+                drive(part_names["heel"], names.mch(part_names["heel"]), lwhere)
             limbs.append(limb)
 
     # -- coverage and parent resolution ------------------------------------
@@ -359,3 +361,9 @@ def _check_chain(bones, parts, limb_type, where, need):
         gap = _length(_sub(bones[parts[b]]["head"], bones[parts[a]]["tail"]))
         need(gap < JOINT_TOLERANCE,
              f"{where}: {parts[b]!r} must start where {parts[a]!r} ends")
+    if "heel" in parts:
+        # The heel branches off the ankle: it starts where the foot starts.
+        heel, foot = bones[parts["heel"]], bones[parts["foot"]]
+        gap = _length(_sub(heel["head"], foot["head"]))
+        need(gap < JOINT_TOLERANCE, f"{where}: {parts['heel']!r} must start where {parts['foot']!r} starts")
+        need(heel["parent"] == parts["foot"], f"{where}: {parts['heel']!r} must have {parts['foot']!r} as parent")

@@ -203,6 +203,12 @@ def _build_limb(limb, bones, new, copy_of, bone_len, parents, display):
     copy_of(part["foot"], mch_foot, COLL_MECHANISM)
     parents[mch_foot] = (ik, False)
 
+    if "heel" in part:
+        # Rides on the foot mechanism, so it turns with the foot.
+        mch_heel = names.mch(part["heel"])
+        copy_of(part["heel"], mch_heel, COLL_MECHANISM)
+        parents[mch_heel] = (mch_foot, False)
+
     if "toe" in part:
         toe = part["toe"]
         copy_of(toe, toe, COLL_CONTROLS)

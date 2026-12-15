@@ -93,7 +93,7 @@ def check_counts(obj, data):
     expected = {
         "Deform": len(data["bones"]),
         "Controls": 3 + len(ctl["fk"]) + sum(2 + ("toe" in l["bones"]) for l in limbs),
-        "Mechanism": sum(6 if l["type"] == "digitigrade" else 4 for l in limbs),
+        "Mechanism": sum((6 if l["type"] == "digitigrade" else 4) + ("heel" in l["bones"]) for l in limbs),
     }
     arm = obj.data
     got = {c.name: len(c.bones) for c in arm.collections_all}
@@ -652,6 +652,36 @@ def test_walking_backwards_lands_on_the_toes():
 
 
 @test
+def test_human_heel_turns_with_the_foot():
+    obj, _data = build("human")
+    bpy.ops.creature_rig.generate_motion(gait="walk")
+    scene = bpy.context.scene
+    bones, pb = obj.data.bones, obj.pose.bones
+    for side in (".L", ".R"):
+        heel = pb["DEF-heel" + side]
+        assert heel.constraints[0].subtarget == "MCH-heel" + side
+        assert bones["MCH-heel" + side].parent.name == "MCH-foot" + side
+    for frame in range(scene.frame_start, scene.frame_end + 1, 3):
+        scene.frame_set(frame)
+        for side in (".L", ".R"):
+            rest = bones["DEF-foot" + side].matrix_local.inverted() @ bones["DEF-heel" + side].matrix_local
+            now = pb["DEF-foot" + side].matrix.inverted() @ pb["DEF-heel" + side].matrix
+            assert matrix_diff(rest, now) < 1e-4, f"frame {frame}: heel{side} drifts from the foot"
+            assert pb["DEF-heel" + side].tail.z > -0.01, f"frame {frame}: heel{side} below ground"
+
+
+@test
+def test_loader_rejects_detached_heel():
+    raw = raw_human()
+    heel = next(b for b in raw["bones"] if b["name"] == "heel.L")
+    heel["head"] = [0.11, 0.0, 0.09]
+    expect_error(raw, "must start where 'foot.L' starts")
+    heel["head"] = [0.11, 0.03, 0.09]
+    heel["parent"] = "shin.L"
+    expect_error(raw, "must have 'foot.L' as parent")
+
+
+@test
 def test_presets_build_on_their_base():
     human = gaits_mod.load_gaits("biped", loader.load_species("human"))
     walk, sneak = human["walk"], human["walk_sneak"]
@@ -828,6 +858,7 @@ def test_loader_rejects_straight_leg():
     bone(raw, "shin.L")["head"] = [0.11, 0.02, 0.52]
     bone(raw, "shin.L")["tail"] = [0.11, 0.02, 0.09]
     bone(raw, "foot.L")["head"] = [0.11, 0.02, 0.09]
+    bone(raw, "heel.L")["head"] = [0.11, 0.02, 0.09]
     expect_error(raw, "slightly bent")
 
 
