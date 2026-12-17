@@ -1,7 +1,7 @@
 schema_version = "1.0.0"
 
 id = "gaitkeeper"
-version = "0.10.2"
+version = "0.10.3"
 name = "dR Gaitkeeper"
 tagline = "Creature rigs with procedural walks, runs and actions"
 maintainer = "dailyRushes"

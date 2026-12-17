@@ -671,6 +671,24 @@ def test_human_heel_turns_with_the_foot():
 
 
 @test
+def test_regenerating_keeps_renamed_actions():
+    obj, _data = build("human")
+    mine = lambda: sorted(a.name for a in bpy.data.actions if a.name.startswith(obj.name + "_"))
+    for gait in ("walk", "jump"):   # a loop and a one-off action
+        bpy.ops.creature_rig.generate_motion(gait=gait)
+        bpy.ops.creature_rig.generate_motion(gait=gait)
+        assert mine().count(f"{obj.name}_{gait}") == 1, f"{gait}: unrenamed action was not replaced {mine()}"
+        edited = obj.animation_data.action
+        edited.name = f"{obj.name}_{gait}_edited"
+        bpy.ops.creature_rig.generate_motion(gait=gait)
+        assert f"{obj.name}_{gait}_edited" in mine(), f"{gait}: renamed action was deleted"
+        assert obj.animation_data.action.name == f"{obj.name}_{gait}", obj.animation_data.action.name
+        bpy.ops.creature_rig.generate_motion(gait=gait)
+        assert f"{obj.name}_{gait}_edited" in mine(), f"{gait}: renamed action was deleted the second time"
+        assert len([n for n in mine() if n.startswith(f"{obj.name}_{gait}")]) == 2, mine()
+
+
+@test
 def test_loader_rejects_detached_heel():
     raw = raw_human()
     heel = next(b for b in raw["bones"] if b["name"] == "heel.L")

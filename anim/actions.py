@@ -29,8 +29,8 @@ from mathutils import Matrix, Quaternion, Vector
 from ..rig import names
 from ..rig.loader import RigDataError
 from . import fcurves, gaits as gaits_mod
-from .generate import (AXES, CROUCH_WARNING, GAIT_TAG, OWNER_TAG, REACH, UP,
-                       _remove_old_action, _reset_pose)
+from .generate import (AXES, CROUCH_WARNING, REACH, UP,
+                       _remove_old_action, _reset_pose, tag_action)
 
 SCHEMA_VERSION = 1
 ACTIONS_DIR = Path(__file__).resolve().parent.parent / "data" / "actions"
@@ -265,9 +265,7 @@ def generate_action(scene, obj, species, action_id, settings):
 
     action = writer.finish(obj, f0, f_end, cyclic=False)
     drop = _settle_torso(scene, obj, writer, species, f0, f_end)
-    action[GAIT_TAG] = action_id
-    action[OWNER_TAG] = obj.name
-    action.use_fake_user = True
+    tag_action(action, obj, action_id)
     scene.frame_set(scene.frame_current)
     info = {"frames": frames, "drop": drop, "label": act["label"], "warning": None,
             "distance": 0.0}

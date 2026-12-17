@@ -36,6 +36,7 @@ REACH = 0.98
 CROUCH_WARNING = 0.15
 GAIT_TAG = "creature_rig_gait"
 OWNER_TAG = "creature_rig_owner"
+NAME_TAG = "creature_rig_name"   # the name Gaitkeeper gave the action
 # Which way a gait travels, in the rig's own space (the rig faces -Y).
 DIRECTIONS = {
     "forward": FORWARD,
@@ -133,9 +134,7 @@ def generate(scene, obj, species, gait_id, settings):
                              offset_cycles=True)
 
     action = writer.finish(obj, f0, f0 + frames)
-    action[GAIT_TAG] = gait_id
-    action[OWNER_TAG] = obj.name
-    action.use_fake_user = True
+    tag_action(action, obj, gait_id)
     scene.frame_set(scene.frame_current)
     info = {"frames": frames, "distance": distance if travels else 0.0, "drop": drop,
             "skipped": skipped, "label": gait["label"], "warning": None}
@@ -155,15 +154,30 @@ def _reset_pose(obj):
         pb.scale = (1.0, 1.0, 1.0)
 
 
+def tag_action(action, obj, gait_id):
+    """Mark a generated Action so the next generate of the same gait can
+    replace it. The fake user keeps it in the file while unassigned."""
+    action[GAIT_TAG] = gait_id
+    action[OWNER_TAG] = obj.name
+    action[NAME_TAG] = action.name
+    action.use_fake_user = True
+
+
 def _remove_old_action(obj, gait_id):
     """Replace this rig's previous generated Action for the same gait instead
-    of piling up copies. Actions used by anything else are left alone."""
+    of piling up copies. Actions used by anything else are left alone, and a
+    renamed Action is the user's: it is kept and no longer tagged."""
     anim = obj.animation_data
     for old in list(bpy.data.actions):
         if old.get(GAIT_TAG) != gait_id or old.get(OWNER_TAG) != obj.name or old.library:
             continue
         if anim and anim.action == old:
             anim.action = None
+        given = old.get(NAME_TAG, f"{obj.name}_{gait_id}")   # older versions: the default name
+        if old.name != given:
+            for key in (GAIT_TAG, OWNER_TAG, NAME_TAG):
+                del old[key]
+            continue
         if old.users - int(old.use_fake_user) == 0:
             bpy.data.actions.remove(old)
 
